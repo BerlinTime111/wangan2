@@ -1,0 +1,13 @@
+set pagination off
+set confirm off
+break *0x400600
+commands
+silent
+printf "hit: r12=%p r13=%p r14=%p r15=%p rsp=%p\n", $r12, $r13, $r14, $r15, $rsp
+continue
+end
+run < /tmp/chain1.bin
+printf "=== crash ===\n"
+info registers rip rdi rsi rdx rsp
+bt
+x/4i $rip
